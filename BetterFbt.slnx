@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Contract/BetterFbt.Contract.csproj" />
+    <Project Path="src/Geometry/BetterFbt.Geometry.csproj" />
+    <Project Path="src/Mod/BetterFbt.Mod.csproj" />
+    <Project Path="src/Solver/BetterFbt.Solver.csproj" />
+  </Folder>
+  <Folder Name="/src/Loaders/">
+    <Project Path="src/Loaders/BepisLoader/BetterFbt.BepisLoader.csproj" />
+    <Project Path="src/Loaders/MonkeyLoader/BetterFbt.MonkeyLoader.csproj" />
+    <Project Path="src/Loaders/ResoniteModLoader/BetterFbt.ResoniteModLoader.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Loaders/BetterFbt.Loaders.Tests.csproj" />
+    <Project Path="tests/Mod/BetterFbt.Mod.Tests.csproj" />
+    <Project Path="tests/Solver/BetterFbt.Solver.Tests.csproj" />
+  </Folder>
+</Solution>

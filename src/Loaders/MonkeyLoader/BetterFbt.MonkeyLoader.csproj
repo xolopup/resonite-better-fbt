@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>$(Product)</Title>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb</AllowedOutputExtensionsInPackageBuildOutputFolder>
+    <PackageTags>mod resonite monkeyloader fbt ik</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Only compiled against: the installed MonkeyLoader brings its own libraries. -->
+    <PackageReference Include="MonkeyLoader.GamePacks.Resonite" Version="0.33.0" IncludeAssets="compile" />
+    <None Include="../../../README.md;../../../icon.png" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BetterFbt.Mod.Tests</RootNamespace>
+    <!-- Its Harmony is used: the one on NuGet for BepInEx does not work on the game's .NET. -->
+    <LoaderPath Condition="'$(LoaderPath)' == '' And Exists('$(APPDATA)\com.kesomannen.gale\resonite\profiles\Default\BepInEx\core')">$(APPDATA)\com.kesomannen.gale\resonite\profiles\Default\BepInEx\core\</LoaderPath>
+    <LoaderPath Condition="'$(LoaderPath)' == ''">$(GamePath)BepInEx\core\</LoaderPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mod\BetterFbt.Mod.csproj" />
+    <Compile Include="..\Solver\Body.cs;..\Solver\Skeletons.cs" LinkBase="Solver" />
+    <!-- Only to compile against; at run time they are loaded from the game and the loader. -->
+    <PackageReference Include="Resonite.GameLibs" Version="$(GameLibsVersion)" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
+    <AssemblyMetadata Include="GamePath" Value="$(GamePath)" />
+    <AssemblyMetadata Include="LoaderPath" Value="$(LoaderPath)" />
+  </ItemGroup>
+</Project>

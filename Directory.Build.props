@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <!-- The one version number. The release tag must be the same (v0.3.0). -->
+    <Version>0.3.0</Version>
+    <!-- The game version to compile against. The mod itself does not check it. -->
+    <GameLibsVersion>2026.12.24.1224</GameLibsVersion>
+    <Authors>resonite-better-fbt</Authors>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RestoreAdditionalProjectSources>https://nuget-modding.resonite.net/v3/index.json</RestoreAdditionalProjectSources>
+    <!-- No local folder names in the DLLs. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+
+  <!-- Only for the tests that run the game's own code. When it is somewhere else, set ResonitePath, for example in Local.user. -->
+  <Import Project="Local.user" Condition="Exists('$(MSBuildThisFileDirectory)Local.user')" />
+  <PropertyGroup>
+    <GamePath Condition="'$(ResonitePath)' != ''">$(ResonitePath)/</GamePath>
+    <GamePath Condition="'$(GamePath)' == '' And Exists('$(MSBuildProgramFiles32)\Steam\steamapps\common\Resonite\')">$(MSBuildProgramFiles32)\Steam\steamapps\common\Resonite\</GamePath>
+    <GamePath Condition="'$(GamePath)' == '' And Exists('$(HOME)/.steam/steam/steamapps/common/Resonite/')">$(HOME)/.steam/steam/steamapps/common/Resonite/</GamePath>
+  </PropertyGroup>
+</Project>

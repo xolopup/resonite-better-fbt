@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The mod without a loader. src/Loaders builds the DLLs that get installed. -->
+  <PropertyGroup>
+    <RootNamespace>BetterFbt.Mod</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contract\BetterFbt.Contract.csproj" />
+    <ProjectReference Include="..\Geometry\BetterFbt.Geometry.csproj" />
+    <ProjectReference Include="..\Solver\BetterFbt.Solver.csproj" />
+    <PackageReference Include="Resonite.GameLibs" Version="$(GameLibsVersion)" PrivateAssets="all" />
+    <!-- The oldest Harmony of the three loaders. Never shipped: each loader brings its own. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

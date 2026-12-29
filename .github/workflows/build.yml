@@ -1,0 +1,56 @@
+# Every push and pull request: builds and tests the mod, and keeps the packages as an artifact.
+# A tag like v0.3.0: also makes a GitHub release with them. The tag must match <Version> in Directory.Build.props.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Solver tests
+        run: dotnet run -c Release --project tests/Solver
+      # The game is not here, only its public API from NuGet. Run the full tests on a computer with Resonite.
+      - name: Mod tests that do not need the game
+        run: dotnet run --project tests/Mod -- --without-game
+      - name: Packages
+        run: dotnet msbuild Package.proj "-p:ReleaseTag=$RELEASE_TAG" "-p:RepositoryUrl=$REPOSITORY_URL"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: build/*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - run: gh release create "$TAG" packages/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --title "$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}

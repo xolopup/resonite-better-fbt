@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="ResoniteModLoader" Version="5.0.6" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>

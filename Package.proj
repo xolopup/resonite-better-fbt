@@ -1,0 +1,59 @@
+<!-- dotnet msbuild Package.proj     Builds the mod for all three loaders and puts the packages into build/ -->
+<Project DefaultTargets="Package">
+  <Import Project="Directory.Build.props" />
+
+  <PropertyGroup>
+    <Out>$(MSBuildThisFileDirectory)build/</Out>
+    <Staging>$(Out)staging/</Staging>
+    <Package>$(Out)BetterFBT-$(Version)-</Package>
+    <Loaders>$(MSBuildThisFileDirectory)src/Loaders/</Loaders>
+    <Built>bin/Release/$(TargetFramework)/BetterFbt</Built>
+    <!-- Used by Thunderstore and Gale. -->
+    <Manifest>
+{
+  "name": "BetterFBT",
+  "version_number": "$(Version)",
+  "website_url": "$(RepositoryUrl)",
+  "description": "Better full body tracking, IK and calibration.",
+  "dependencies": [
+    "ResoniteModding-BepisLoader-1.8.0",
+    "ResoniteModding-BepInExResoniteShim-0.10.0",
+    "ResoniteModding-BepisModSettings-1.7.0"
+  ]
+}
+    </Manifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Loader Include="$(Loaders)BepisLoader/BetterFbt.BepisLoader.csproj" />
+    <Loader Include="$(Loaders)ResoniteModLoader/BetterFbt.ResoniteModLoader.csproj" />
+    <Loader Include="$(Loaders)MonkeyLoader/BetterFbt.MonkeyLoader.csproj" />
+  </ItemGroup>
+
+  <Target Name="CheckTag">
+    <Error Condition="'$(ReleaseTag)' != '' And '$(ReleaseTag)' != 'v$(Version)'"
+           Text="The tag is $(ReleaseTag), but Directory.Build.props says $(Version)." />
+  </Target>
+
+  <Target Name="Package" DependsOnTargets="CheckTag">
+    <RemoveDir Directories="$(Out)" />
+    <!-- Its own property, so that MSBuild reads the projects again after the restore. -->
+    <MSBuild Projects="@(Loader)" Targets="Restore" Properties="Configuration=Release;Step=Restore" />
+    <MSBuild Projects="@(Loader)" Targets="Build" Properties="Configuration=Release" BuildInParallel="true" />
+
+    <WriteLinesToFile File="$(Staging)BepisLoader/manifest.json" Lines="$(Manifest.Trim())" />
+    <Copy SourceFiles="icon.png;README.md" DestinationFolder="$(Staging)BepisLoader" />
+    <Copy SourceFiles="$(Loaders)BepisLoader/$(Built).dll;$(Loaders)BepisLoader/$(Built).pdb" DestinationFolder="$(Staging)BepisLoader/plugins/BetterFbt" />
+    <ZipDirectory SourceDirectory="$(Staging)BepisLoader" DestinationFile="$(Package)BepisLoader.zip" />
+
+    <Copy SourceFiles="$(Loaders)ResoniteModLoader/$(Built).dll;$(Loaders)ResoniteModLoader/$(Built).pdb" DestinationFolder="$(Staging)ResoniteModLoader/rml_mods" />
+    <ZipDirectory SourceDirectory="$(Staging)ResoniteModLoader" DestinationFile="$(Package)ResoniteModLoader.zip" />
+
+    <MSBuild Projects="$(Loaders)MonkeyLoader/BetterFbt.MonkeyLoader.csproj" Targets="Pack"
+             Properties="Configuration=Release;NoBuild=true;PackageOutputPath=$(Staging)MonkeyLoader" />
+    <Copy SourceFiles="$(Staging)MonkeyLoader/resonite-better-fbt.$(Version).nupkg" DestinationFiles="$(Package)MonkeyLoader.nupkg" />
+
+    <RemoveDir Directories="$(Staging)" />
+    <Message Importance="high" Text="Packages for $(Version) are in $(Out)" />
+  </Target>
+</Project>

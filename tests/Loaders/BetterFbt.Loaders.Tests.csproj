@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- No references: everything is loaded from the package, the loader and the game, as in the real thing. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BetterFbt.Loaders.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="GamePath" Value="$(GamePath)" />
+    <AssemblyMetadata Include="Build" Value="$(MSBuildThisFileDirectory)../../build/" />
+  </ItemGroup>
+</Project>

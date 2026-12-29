@@ -4,8 +4,7 @@ What the mod does differently from vanilla Resonite, why, and how much it helps.
 vanilla. For the code, see [TECHNICAL.md](TECHNICAL.md).
 
 > **What the numbers mean.** They come from running Resonite's own IK code (2026.12.24.1224) and the mod's solver on the
-> same 400 computer-made poses. They show how accurate the solvers are, not how the mod feels. The current version
-> **has not been tested in VR yet**.
+> same 400 computer-made poses. They show how accurate the solvers are, not how the mod feels.
 
 ## In short
 

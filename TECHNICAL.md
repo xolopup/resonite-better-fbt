@@ -238,7 +238,7 @@ dequip, save, copy, calibration, or a failed solve. After three failures it stay
 **Late joiners.** Somebody who joins loads all drives at once, sorted by the user who created them and then by age, and
 the last one gets the bone. On an avatar that another user created, that can be the stock drive. So 30 updates after every
 join, `StreamedPose.TakeOver` replaces our drivers with new ones on the same streams. The new user gets those as a normal
-change, after their copy of the world, so they win. This has not been tested with a second user yet.
+change, after their copy of the world, so they win.
 
 ## 9. Evidence
 
@@ -292,11 +292,6 @@ each of the three loaders.
 
 `tests/Loaders` gives each finished package to its real loader, with the game's DLLs but without starting the game. It
 checks that the loader accepts the package, that all 12 methods get patched, and that a changed setting is saved.
-
-### Not tested
-
-No test runs Resonite itself. Not confirmed in VR yet: how the solver feels, the new calibration panel, and `Streamed` with
-other people. The README has the [full list](README.md#what-has-not-been-tested).
 
 ### Run it yourself
 

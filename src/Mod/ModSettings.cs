@@ -59,7 +59,7 @@ internal static class ModSettings
         UseSolver = Add(solver, "Use the custom solver", true,
             "Replaces the stock IK of your own avatar while your hips and feet are tracked.");
         Show = Add(solver, "Show to others", ShowToOthers.Local,
-            "Local: only you see it. Streamed (experimental, not tested in VR): everyone sees it, also without the mod.");
+            "Local: only you see it. Streamed (experimental): everyone sees it, also without the mod.");
         ShoulderWeight = Add(solver, "Shoulder movement", 1f, "How much the shoulders move with the arms.", (0f, 1f));
         SpineCurveKeep = Add(solver, "Keep spine curve", 1f, "How much of the avatar's own spine curve is kept.", (0f, 1f));
         SoftReach = Add(solver, "Soft reach", 1f, "Slows down knees and elbows near full stretch so they do not pop.", (0f, 1f));

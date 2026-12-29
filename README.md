@@ -3,8 +3,6 @@
 A mod for people with full body trackers in Resonite. It makes your avatar fit your body better, with a new
 calibration, its own full-body IK, and fixes for the built-in IK.
 
-**Status: not tested in VR yet.** See [What has not been tested](#what-has-not-been-tested).
-
 More: [how it differs from vanilla, with measurements](HOW-IT-WORKS.md) and [how the code works](TECHNICAL.md).
 
 ## What it does
@@ -133,17 +131,7 @@ Every client calculates the IK of every avatar by itself, so people without the 
 The "while tracked" changes are taken back when you take the avatar off, save it or copy it. If somebody else copies
 your avatar while you wear it, their copy has these two values changed.
 
-## What has not been tested
+## Tests
 
 Automatic tests cover the custom solver, also compared with the game's own IK, the calibration geometry, both together,
-and that every patch fits the installed game version (2026.12.24.1224). First use in VR found a calibration bug, see [BUGS.md](BUGS.md).
-Not confirmed in VR yet:
-
-- the mod in the running game with ResoniteModLoader or MonkeyLoader; so far each loader only loaded it in a test
-- the calibration view (new in 0.2.0): the markers, the panel and its buttons, and that the game's window stays away
-- the calibration from start to end, with real trackers
-- how the custom solver, the lock modes and the elbow fix feel
-- whether others see the lock modes smoothly
-- `Streamed`: giving the bones to the streams and back, with other people and with people who join later
-
-[How to run the tests](TECHNICAL.md#run-it-yourself). None of them starts the game.
+and that every patch fits the installed game version (2026.12.24.1224). [How to run them](TECHNICAL.md#run-it-yourself).

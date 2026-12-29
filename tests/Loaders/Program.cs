@@ -25,13 +25,13 @@ internal static class Program
         }
         string Meta(string key) => Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == key).Value!;
         var folder = Path.GetFullPath(args[1]);
-        _package = Directory.GetFiles(Meta("Build"), $"BetterFBT-*-{args[0]}.*").Single();
+        _package = Directory.GetFiles(Meta("Build"), args[0] switch { "BepisLoader" => "*.zip", "ResoniteModLoader" => "*.dll", _ => "*.nupkg" }).Single();
 
         // Loaders write their config and logs into the current folder.
         _work = Directory.CreateTempSubdirectory("better-fbt-loader-").FullName;
         Directory.SetCurrentDirectory(_work);
         var dlls = Directory.GetFiles(folder, "*.dll", SearchOption.AllDirectories)
-            .Where(path => Path.GetFileNameWithoutExtension(path) != "BetterFbt")
+            .Where(path => Path.GetFileNameWithoutExtension(path) != "BetterFBT")
             .Concat(Directory.GetFiles(Meta("GamePath"), "*.dll")).ToLookup(Path.GetFileNameWithoutExtension);
         AssemblyLoadContext.Default.Resolving += (context, name) =>
             dlls[name.Name].FirstOrDefault() is { } path ? context.LoadFromAssemblyPath(path) : null;
@@ -59,7 +59,7 @@ internal static class Program
     {
         ZipFile.ExtractToDirectory(_package, _work);
         That(File.ReadAllText("manifest.json").Contains("\"name\"") && File.Exists("icon.png") && File.Exists("README.md"), "Files that Thunderstore needs");
-        var dll = Path.Combine(_work, "plugins", "BetterFbt", "BetterFbt.dll");
+        var dll = Path.Combine(_work, "plugins", "BetterFBT", "BetterFBT.dll");
         Find("BepInEx.Core", "BepInEx.Paths").Call("SetExecutablePath", Path.Combine(_work, "Resonite.exe"), _work, null, false, null);
 
         // What the loader reads before it loads the DLL.
@@ -81,9 +81,9 @@ internal static class Program
 
     private static (Assembly Mod, Action Save) ResoniteModLoader()
     {
-        ZipFile.ExtractToDirectory(_package, _work);
         Directory.CreateDirectory("rml_config");
-        That(Directory.GetFiles("rml_mods", "*.dll").Length == 1, "The loader wants a mod in every DLL there");
+        Directory.CreateDirectory("rml_mods");
+        File.Copy(_package, Path.Combine("rml_mods", Path.GetFileName(_package)));
         var file = ((IEnumerable)Find("ResoniteModLoader", "ResoniteModLoader.AssemblyLoader").Call("LoadAssembliesFromDir", "rml_mods")!).Cast<object>().Single();
         var loader = Find("ResoniteModLoader", "ResoniteModLoader.ModLoader");
         var mod = loader.Call("InitializeMod", file) ?? throw new Exception("The loader refused the mod");

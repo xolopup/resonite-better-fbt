@@ -4,8 +4,8 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <!-- For -p:CopyToPlugins=true: the Gale "Default" profile if there is one, otherwise the game's own BepInEx folder. -->
     <GalePlugins>$(APPDATA)\com.kesomannen.gale\resonite\profiles\Default\BepInEx\plugins\</GalePlugins>
-    <ModTargetDir Condition="'$(ModTargetDir)' == '' And Exists('$(GalePlugins)')">$(GalePlugins)resonite-better-fbt-BetterFBT\BetterFbt</ModTargetDir>
-    <ModTargetDir Condition="'$(ModTargetDir)' == ''">$(GamePath)BepInEx\plugins\BetterFbt</ModTargetDir>
+    <ModTargetDir Condition="'$(ModTargetDir)' == '' And Exists('$(GalePlugins)')">$(GalePlugins)resonite-better-fbt-BetterFBT\BetterFBT</ModTargetDir>
+    <ModTargetDir Condition="'$(ModTargetDir)' == ''">$(GamePath)BepInEx\plugins\BetterFBT</ModTargetDir>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BepInEx.ResonitePluginInfoProps" Version="3.0.0-be.122" PrivateAssets="all" />
@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <Target Name="CopyModFiles" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true'">
-    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModTargetDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModTargetDir)" />
     <Message Text="Copied $(TargetFileName) to $(ModTargetDir)" Importance="high" />
   </Target>
 </Project>

@@ -1,11 +1,13 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
   <!--
-    Each loader project compiles all of the mod into one BetterFbt.dll. One file is what every loader expects, and none
+    Each loader project compiles all of the mod into one BetterFBT.dll. One file is what every loader expects, and none
     of them has to find a second one.
   -->
   <PropertyGroup>
-    <AssemblyName>BetterFbt</AssemblyName>
+    <AssemblyName>BetterFBT</AssemblyName>
+    <!-- Line numbers in error logs, without a second file. -->
+    <DebugType>embedded</DebugType>
     <RootNamespace>BetterFbt.Loaders</RootNamespace>
     <PackageId>resonite-better-fbt</PackageId>
     <Product>Better FBT</Product>

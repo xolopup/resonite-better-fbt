@@ -29,9 +29,9 @@ More: [how it differs from vanilla, with measurements](HOW-IT-WORKS.md) and [how
 
 **[Download the latest release](https://github.com/xolopup/resonite-better-fbt/releases/latest)**, one file for your mod loader:
 
-- **BepisLoader**: `...-BepisLoader.zip`. Import it in Gale as a local mod.
-- **ResoniteModLoader**: `...-ResoniteModLoader.zip`. Unpack it into the game folder.
-- **MonkeyLoader**: `...-MonkeyLoader.nupkg`. Put it into `MonkeyLoader/Mods`.
+- **BepisLoader**: `BetterFBT-<version>.zip`. Import it in Gale as a local mod.
+- **ResoniteModLoader**: `BetterFBT.dll`. Put it into `rml_mods`.
+- **MonkeyLoader**: `BetterFBT.nupkg`. Put it into `MonkeyLoader/Mods`.
 
 BepisLoader also needs BepInExResoniteShim and BepisModSettings.
 

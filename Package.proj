@@ -1,13 +1,15 @@
-<!-- dotnet msbuild Package.proj     Builds the mod for all three loaders and puts the packages into build/ -->
+<!-- dotnet msbuild Package.proj     Builds the mod for all three loaders and puts the packages into build/
+     Named as is usual for each loader: BetterFBT-<version>.zip for BepisLoader (Thunderstore, Gale), BetterFBT.dll for
+     ResoniteModLoader (it names the settings file after the DLL, so no version), BetterFBT.nupkg for MonkeyLoader. -->
 <Project DefaultTargets="Package">
   <Import Project="Directory.Build.props" />
 
   <PropertyGroup>
     <Out>$(MSBuildThisFileDirectory)build/</Out>
     <Staging>$(Out)staging/</Staging>
-    <Package>$(Out)BetterFBT-$(Version)-</Package>
+    <Package>$(Out)BetterFBT</Package>
     <Loaders>$(MSBuildThisFileDirectory)src/Loaders/</Loaders>
-    <Built>bin/Release/$(TargetFramework)/BetterFbt</Built>
+    <Built>bin/Release/$(TargetFramework)/BetterFBT</Built>
     <!-- Used by Thunderstore and Gale. -->
     <Manifest>
 {
@@ -43,15 +45,14 @@
 
     <WriteLinesToFile File="$(Staging)BepisLoader/manifest.json" Lines="$(Manifest.Trim())" />
     <Copy SourceFiles="icon.png;README.md" DestinationFolder="$(Staging)BepisLoader" />
-    <Copy SourceFiles="$(Loaders)BepisLoader/$(Built).dll;$(Loaders)BepisLoader/$(Built).pdb" DestinationFolder="$(Staging)BepisLoader/plugins/BetterFbt" />
-    <ZipDirectory SourceDirectory="$(Staging)BepisLoader" DestinationFile="$(Package)BepisLoader.zip" />
+    <Copy SourceFiles="$(Loaders)BepisLoader/$(Built).dll" DestinationFolder="$(Staging)BepisLoader/plugins/BetterFBT" />
+    <ZipDirectory SourceDirectory="$(Staging)BepisLoader" DestinationFile="$(Package)-$(Version).zip" />
 
-    <Copy SourceFiles="$(Loaders)ResoniteModLoader/$(Built).dll;$(Loaders)ResoniteModLoader/$(Built).pdb" DestinationFolder="$(Staging)ResoniteModLoader/rml_mods" />
-    <ZipDirectory SourceDirectory="$(Staging)ResoniteModLoader" DestinationFile="$(Package)ResoniteModLoader.zip" />
+    <Copy SourceFiles="$(Loaders)ResoniteModLoader/$(Built).dll" DestinationFolder="$(Out)" />
 
     <MSBuild Projects="$(Loaders)MonkeyLoader/BetterFbt.MonkeyLoader.csproj" Targets="Pack"
              Properties="Configuration=Release;NoBuild=true;PackageOutputPath=$(Staging)MonkeyLoader" />
-    <Copy SourceFiles="$(Staging)MonkeyLoader/resonite-better-fbt.$(Version).nupkg" DestinationFiles="$(Package)MonkeyLoader.nupkg" />
+    <Copy SourceFiles="$(Staging)MonkeyLoader/resonite-better-fbt.$(Version).nupkg" DestinationFiles="$(Package).nupkg" />
 
     <RemoveDir Directories="$(Staging)" />
     <Message Importance="high" Text="Packages for $(Version) are in $(Out)" />

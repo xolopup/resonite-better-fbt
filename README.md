@@ -25,8 +25,6 @@ More: [how it differs from vanilla, with measurements](HOW-IT-WORKS.md) and [how
   elbow and knee trackers fully, moves the shoulders, and keeps working when you lie down. The fixes above are the
   fallback for when it is off.
 
-It works with avatars that use the normal Resonite IK (VRIK). Avatars converted to StrikePose are left alone.
-
 ## Install
 
 Close Resonite and get the package for your mod loader from the releases. Use only one of them.

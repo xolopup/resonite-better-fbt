@@ -105,9 +105,8 @@ changed.
 
 ## 5. Full custom solver (the main solver)
 
-Goal: the best full-body IK Resonite can have. Do not cut anything because StrikePose may replace it one day.
-StrikePose as shipped is not used: it ignores knee and elbow targets and has no chest step. Ideas may be taken from it,
-code may not be copied. Sections 2 and 3 improve the stock solver and are the fallback when this one is off.
+Goal: the best full-body IK Resonite can have, measured against the current one (VRIK). Sections 2 and 3 improve
+the stock solver and are the fallback when this one is off.
 
 ### Solver (`src/Solver`, no engine dependency)
 

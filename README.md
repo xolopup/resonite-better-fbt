@@ -27,15 +27,13 @@ More: [how it differs from vanilla, with measurements](HOW-IT-WORKS.md) and [how
 
 ## Install
 
-Close Resonite and get the package for your mod loader from the releases. Use only one of them.
+**[Download the latest release](https://github.com/xolopup/resonite-better-fbt/releases/latest)**, one file for your mod loader:
 
-| Mod loader | Package | Where it goes |
-|---|---|---|
-| BepisLoader | `...-BepisLoader.zip` | Import it in Gale as a local mod. By hand: put its `plugins\BetterFbt` folder into `BepInEx\plugins`. Also needs BepInExResoniteShim and BepisModSettings |
-| ResoniteModLoader | `...-ResoniteModLoader.zip` | Unpack it into the game folder; the DLL ends up in `rml_mods` |
-| MonkeyLoader | `...-MonkeyLoader.nupkg` | Put it into `MonkeyLoader\Mods` as it is |
+- **BepisLoader**: `...-BepisLoader.zip`. Import it in Gale as a local mod.
+- **ResoniteModLoader**: `...-ResoniteModLoader.zip`. Unpack it into the game folder.
+- **MonkeyLoader**: `...-MonkeyLoader.nupkg`. Put it into `MonkeyLoader/Mods`.
 
-To remove the mod, delete what you added.
+BepisLoader also needs BepInExResoniteShim and BepisModSettings.
 
 ## Build and release
 
